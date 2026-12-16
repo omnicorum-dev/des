@@ -1,0 +1,25 @@
+# Plain values
+title      = "Cavern",
+difficulty = 2,
+gravity    = 9.8,
+debug      = false,
+sky        = 0x202040,
+
+# Constants are only visible inside this file
+const tile = 32,
+
+# Expressions can use any key, even ones further down
+full_title = title + subtitle,
+subtitle   = ": part 1",
+
+player = {
+    max_hp = 100 / $.difficulty,        # $ starts from the root
+    hp     = max_hp - 10,               # a plain name is in the same object
+    pos    = [$.tile * 2, $.tile * 5],
+},
+
+enemies = [
+    { name = "slime", hp = 10 * $.difficulty },
+    { name = "boss", hp = ^.0.hp * 5 },  # ^ goes up a level, to the array
+],
+
